@@ -2,6 +2,43 @@ const form = document.getElementById('bpForm');
 const recordsList = document.getElementById('records');
 const clearBtn = document.getElementById('clearBtn');
 
+// Theme management
+const themeSwitch = document.getElementById('themeSwitch');
+const themeLabel = document.getElementById('themeLabel');
+
+function applyTheme(theme){
+  if(theme === 'dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    if(themeSwitch) themeSwitch.checked = true;
+    if(themeLabel) themeLabel.textContent = '深色';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    if(themeSwitch) themeSwitch.checked = false;
+    if(themeLabel) themeLabel.textContent = '淺色';
+  }
+}
+
+function initTheme(){
+  const saved = localStorage.getItem('theme');
+  if(saved){
+    applyTheme(saved);
+  } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+}
+
+if(themeSwitch){
+  themeSwitch.addEventListener('change', e=>{
+    const t = e.target.checked ? 'dark' : 'light';
+    localStorage.setItem('theme', t);
+    applyTheme(t);
+  });
+}
+
+initTheme();
+
 let records = [];
 
 function nowString(){

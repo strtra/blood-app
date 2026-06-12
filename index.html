@@ -8,6 +8,12 @@
 </head>
 <body>
   <div class="container">
+    <div class="theme-toggle" style="display:flex;justify-content:flex-end;margin-bottom:8px">
+      <label for="themeSwitch" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input id="themeSwitch" type="checkbox" aria-label="切換深色模式">
+        <span id="themeLabel">淺色</span>
+      </label>
+    </div>
     <h1>血壓管理</h1>
     <form id="bpForm">
       <label>收縮壓（SBP）<input type="number" id="sbp" required></label>
