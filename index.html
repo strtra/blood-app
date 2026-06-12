@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>血壓管理 App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>血壓管理</h1>
+    <form id="bpForm">
+      <label>收縮壓（SBP）<input type="number" id="sbp" required></label>
+      <label>舒張壓（DBP）<input type="number" id="dbp" required></label>
+      <label>脈搏（BPM）<input type="number" id="pulse"></label>
+      <label>藥物治療
+        <select id="medication">
+          <option value="none">無</option>
+          <option value="taken">已服藥</option>
+          <option value="not_taken">未服藥</option>
+        </select>
+      </label>
+      <label>備註<textarea id="note" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">新增紀錄</button>
+        <button type="button" id="clearBtn">清除所有</button>
+      </div>
+    </form>
+
+    <h2>紀錄清單</h2>
+    <ul id="records"></ul>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
